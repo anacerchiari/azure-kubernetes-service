@@ -1,0 +1,41 @@
+stages:
+  - validate
+  - plan
+  - apply
+
+validate:
+  stage: validate
+  image: alpine:3.20
+  script:
+    - echo "=== VALIDATE ==="
+    - echo "mock - terraform fmt -check -recursive"
+    - echo "mock - terraform init -upgrade"
+    - echo "mock - terraform validate"
+    # Execução real (desabilitada)
+    # terraform fmt -check -recursive
+    # terraform init -upgrade
+    # terraform validate
+
+plan:
+  stage: plan
+  image: alpine:3.20
+  script:
+    - echo "=== PLAN ==="
+    - echo "mock - terraform init -upgrade"
+    - echo "mock - terraform plan -out=tfplan"
+    # Execução real (desabilitada)
+    # terraform init -upgrade
+    # terraform plan -out=tfplan
+
+# apply:
+#   stage: apply
+#   image: alpine:3.20
+#   rules:
+#     - when: manual
+#   script:
+#     - echo "=== APPLY (manual) ==="
+#     - echo "mock - terraform init -upgrade"
+#     - echo "mock - terraform apply -auto-approve tfplan"
+#     # Execução real (desabilitada)
+#     # terraform init -upgrade
+#     # terraform apply -auto-approve tfplan
